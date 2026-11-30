@@ -48,8 +48,8 @@
   \linkhref{https://amishsethi.github.io}{amishsethi.github.io} \quad$\bullet$\quad
   \linkhref{mailto:amishsethi@g.harvard.edu}{amishsethi@g.harvard.edu} \quad$\bullet$\quad
   \linkhref{https://github.com/AmishSethi}{GitHub} \quad$\bullet$\quad
-  \linkhref{https://scholar.google.com/citations?user=k7JSR2UAAAAJ}{Google Scholar}
-  \\[2pt] {\small 28 citations \quad$\bullet$\quad h-index 3 \quad (Semantic Scholar, November 2026)}
+  \linkhref{https://scholar.google.com/citations?user=g17tgp4AAAAJ}{Google Scholar}
+  \\[2pt] {\small 57 citations \quad$\bullet$\quad h-index 4 \quad$\bullet$\quad i10-index 2 \quad (Google Scholar, November 2026)}
 \end{tabular}
 
 %==================== RESEARCH INTERESTS ====================
@@ -79,9 +79,15 @@ Reliable embodied AI, foundation models that connect video, language, and robot 
 
 %==================== PUBLICATIONS ====================
 \rsection{Publications}
-{\small\textit{My name is shown in bold. Authors marked with an asterisk contributed equally, and a dagger marks equal advising.}}
+{\small\textit{My name is shown in bold. Unless stated otherwise, an asterisk marks equal contribution and a dagger marks equal advising.}}
 \vspace{3pt}
 
+\textbf{Amish Sethi}, Haldun Balim, Hansen Lillemark, Yilun Du*, Heng Yang* (* equal advising). ``Active Simulation: Robot Coding Agents That Build Their Own Simulator and Act With It.'' \textit{Under review at RSS '27}. \hfill [\linkhref{https://amishsethi.github.io/publications.html\#activesim}{Project}]
+
+\vspace{3pt}
+Jack B. Jedlicki, \textbf{Amish Sethi}, Heng Yang. ``Can a Frontier VLM Serve as a Robot Policy for Memory-Dependent Manipulation?'' \textit{arXiv preprint}, 2026. \hfill [\linkhref{https://arxiv.org/abs/2610.17350}{arXiv}] [\linkhref{https://embodied-astra.github.io/}{Website}] [\linkhref{https://github.com/jackbjed/embodied-astra-robomme}{Code}]
+
+\vspace{3pt}
 \textbf{Amish Sethi}, Boya Zeng, Wenhao Chai, Zhuang Liu. ``Do Diffusion Models Learn to Generalize Basic Visual Skills.'' \textit{\linkhref{https://neurips.cc/Conferences/2026}{NeurIPS 2026}}. \hfill [\linkhref{https://amishsethi.github.io/visual-generative-lab/}{Website}] [\linkhref{https://arxiv.org/abs/2611.22427}{arXiv}] [\linkhref{https://github.com/AmishSethi/visual-generative-lab}{Code}]
 
 \vspace{3pt}
@@ -112,8 +118,8 @@ Andrew Ni*, \textbf{Amish Sethi}*. ``Functional Genetic Biomarkers of Alzheimer'
 \rsection{Research Experience}
 \heading{Harvard University}{Cambridge, MA}{Ph.D. Researcher, advised by Yilun Du and Heng Yang}{2026 - Present}
 \begin{tight}
-  \item Working on agentic robotics and world modeling: a frontier coding agent writes a physics simulator of the scene in front of it as its world model and revises it as real evidence arrives (real-to-sim-to-real).
-  \item With only four real episodes, the agent identifies hidden physical properties, fits a simulator to them, and writes a program that generalizes to unseen layouts, solving 58\% of held-out layouts across four dexterous manipulation tasks versus 16.8\% for a strong agent with no simulator.
+  \item Developing ActiveSim, a robot coding agent that builds a MuJoCo model from observations and revises it after each attempt. Its control program updates the model from measured state and tests candidate motions before execution.
+  \item Across four simulated dexterous manipulation tasks, ActiveSim solved 47.0\% of held-out layouts, compared with 18.8\% for the same coding agent without a simulator.
 \end{tight}
 
 \vspace{3pt}

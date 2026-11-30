@@ -28,7 +28,7 @@
         <a href="index.html">About</a>
         <a href="publications.html" class="active">Publications</a>
         <a href="blog.html">Blog</a>
-        <a href="data/cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="data/cv.pdf?v=activesim" target="_blank" rel="noopener">CV</a>
         <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
           <i class="fa-solid fa-circle-half-stroke"></i>
         </button>
@@ -41,10 +41,48 @@
     <section style="margin-top:0;">
       <h1 class="hero-name" style="font-size:2.6rem;"><span class="first">Publications</span></h1>
       <p style="font-size:0.96rem;">
-        Authors marked with an asterisk contributed equally, and a dagger marks equal advising. See also my
-        <a href="https://scholar.google.com/citations?user=k7JSR2UAAAAJ" target="_blank" rel="noopener">Google
-          Scholar</a> profile.
+        Unless noted on the paper, an asterisk marks equal contribution and a dagger marks equal advising. See also my
+        <a href="https://scholar.google.com/citations?user=g17tgp4AAAAJ" target="_blank" rel="noopener">Google
+          Scholar</a> profile (57 citations, h-index 4, i10-index 2 as of November 2026).
       </p>
+
+      <div class="pub-group-title">Current Manuscripts</div>
+
+      <article class="pub" id="activesim">
+        <a class="pub-thumb" href="images/activesim.jpg" aria-label="View the benchmark scene and agent-built simulator">
+          <img src="images/activesim.jpg" width="824" height="463" alt="A robot watering a plant in the benchmark scene, alongside the agent’s MuJoCo reconstruction.">
+        </a>
+        <div>
+          <div class="pub-title">Active Simulation: Robot Coding Agents That Build Their Own Simulator and Act With It</div>
+          <p class="pub-authors"><span class="me">Amish Sethi</span>, Haldun Balim, Hansen Lillemark, Yilun Du*, Heng Yang* <small>(* equal advising)</small></p>
+          <p class="pub-venue">Under review at RSS ’27</p>
+          <p class="pub-desc">
+            ActiveSim lets a robot coding agent build a MuJoCo model of an unfamiliar scene and revise it
+            after each attempt. The control program it writes updates the model from observations and tests candidate
+            motions before executing them. Across four simulated dexterous manipulation tasks, it solved 47.0% of
+            held-out layouts, compared with 18.8% for the same agent without a simulator.
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" id="robomme">
+        <a class="pub-thumb" href="https://embodied-astra.github.io/" aria-label="View the RoboMME project">
+          <img src="https://embodied-astra.github.io/img/system.png" alt="The model reads the episode history, predicts a waypoint and receives new camera frames after each action." loading="lazy">
+        </a>
+        <div>
+          <div class="pub-title">Can a Frontier VLM Serve as a Robot Policy for Memory-Dependent Manipulation?</div>
+          <p class="pub-authors">Jack B. Jedlicki, <span class="me">Amish Sethi</span>, Heng Yang</p>
+          <p class="pub-venue">arXiv preprint, October 2026</p>
+          <p class="pub-desc">A frozen vision-language model keeps the episode history in context and directly
+            commands the robot’s end-effector and gripper. It succeeded on 92.1% of 800 RoboMME test episodes
+            across 16 memory-dependent manipulation tasks without benchmark-specific training.</p>
+          <div class="links">
+            <a class="btn" href="https://arxiv.org/abs/2610.17350">arXiv</a>
+            <a class="btn" href="https://embodied-astra.github.io/">Website</a>
+            <a class="btn" href="https://github.com/jackbjed/embodied-astra-robomme">Code &amp; logs</a>
+          </div>
+        </div>
+      </article>
 
       <!-- ===================== PUBLISHED ===================== -->
       <div class="pub-group-title">Conference and Workshop Papers</div>

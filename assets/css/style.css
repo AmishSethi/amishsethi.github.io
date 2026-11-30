@@ -124,6 +124,8 @@ h2.section-title .lead { color: inherit; font-style: normal; }
 /* ------------------------- Publications --------------------------------- */
 .pub { display: grid; grid-template-columns: 210px 1fr; gap: 26px;
   padding: 22px 0; align-items: center; }
+#activesim.pub { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#activesim .pub-thumb { max-width: 100%; }
 .pub + .pub { border-top: 1px solid var(--line-soft); }
 .pub-thumb { width: 100%; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .pub-thumb img, .pub-thumb video { width: 100%; height: auto; display: block; }

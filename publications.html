@@ -28,7 +28,7 @@
         <a href="index.html">About</a>
         <a href="publications.html" class="active">Publications</a>
         <a href="blog.html">Blog</a>
-        <a href="data/cv.pdf?v=2026-12" target="_blank" rel="noopener">CV</a>
+        <a href="data/cv.pdf?v=sax-2026-12" target="_blank" rel="noopener">CV</a>
         <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
           <i class="fa-solid fa-circle-half-stroke"></i>
         </button>
@@ -49,18 +49,19 @@
       <div class="pub-group-title">Current Manuscripts</div>
 
       <article class="pub" id="activesim">
-        <a class="pub-thumb" href="images/activesim.jpg?v=figure1" aria-label="Open ActiveSim Figure 1 at full resolution">
-          <img src="images/activesim.jpg?v=figure1" width="1568" height="754" alt="ActiveSim Figure 1. The agent rebuilds its simulator after each attempt, and its program simulates motions before execution. Below, four attempts at watering a plant are interleaved with four simulator revisions.">
+        <a class="pub-thumb" href="images/sax-figure-1.jpg" aria-label="Open SAX Figure 1 at full resolution">
+          <img src="images/sax-figure-1.jpg" width="1548" height="345" alt="Figure 1 from SAX. The agent refines a simulated grasp through exploration. The physical robot grasps a spray bottle and squeezes its trigger over a lemon.">
         </a>
         <div>
-          <div class="pub-title">Active Simulation: Robot Coding Agents That Build Their Own Simulator and Act With It</div>
+          <div class="pub-title" id="sax">SAX: Simulator-Augmented Robot Agent eXploration</div>
           <p class="pub-authors"><span class="me">Amish Sethi</span>, Haldun Balim, Hansen Lillemark, Yilun Du*, Heng Yang* <small>(* equal advising)</small></p>
           <p class="pub-venue">Under review at RSS ’27</p>
           <p class="pub-desc">
-            ActiveSim lets a robot coding agent build a MuJoCo model of an unfamiliar scene and revise it
-            after each attempt. The control program it writes updates the model from observations and tests candidate
-            motions before executing them. Across four simulated dexterous manipulation tasks, it solved 47.0% of
-            held-out layouts, compared with 18.8% for the same agent without a simulator.
+            SAX writes a simulator of an unfamiliar scene, then probes objects to learn how they move. Its
+            control program uses the simulator to try candidate motions before the robot acts. With four
+            attempts per run, SAX succeeded on 47% of held-out layouts across four simulated
+            manipulation tasks, up from 18.8% for the same agent without a simulator. We also tested SAX
+            on a Franka arm with a dexterous hand.
           </p>
         </div>
       </article>

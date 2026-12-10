@@ -82,7 +82,7 @@ Reliable embodied AI, foundation models that connect video, language, and robot 
 {\small\textit{My name is shown in bold. Unless stated otherwise, an asterisk marks equal contribution and a dagger marks equal advising.}}
 \vspace{3pt}
 
-\textbf{Amish Sethi}, Haldun Balim, Hansen Lillemark, Yilun Du*, Heng Yang* (* equal advising). ``Active Simulation: Robot Coding Agents That Build Their Own Simulator and Act With It.'' \textit{Under review at RSS '27}. \hfill [\linkhref{https://amishsethi.github.io/publications.html\#activesim}{Project}]
+\textbf{Amish Sethi}, Haldun Balim, Hansen Lillemark, Yilun Du*, Heng Yang* (* equal advising). ``SAX: Simulator-Augmented Robot Agent eXploration.'' \textit{Under review at RSS '27}. \hfill [\linkhref{https://amishsethi.github.io/publications.html\#sax}{Project}]
 
 \vspace{3pt}
 Jack B. Jedlicki, \textbf{Amish Sethi}, Heng Yang. ``Can a Frontier VLM Serve as a Robot Policy for Memory-Dependent Manipulation?'' \textit{arXiv preprint}, 2026. \hfill [\linkhref{https://arxiv.org/abs/2610.17350}{arXiv}] [\linkhref{https://embodied-astra.github.io/}{Website}] [\linkhref{https://github.com/jackbjed/embodied-astra-robomme}{Code}]
@@ -118,8 +118,8 @@ Andrew Ni*, \textbf{Amish Sethi}*. ``Functional Genetic Biomarkers of Alzheimer'
 \rsection{Research Experience}
 \heading{Harvard University}{Cambridge, MA}{Ph.D. Researcher, advised by Yilun Du and Heng Yang}{2026 - Present}
 \begin{tight}
-  \item Developing ActiveSim, a robot coding agent that builds a MuJoCo model from observations and revises it after each attempt. Its control program updates the model from measured state and tests candidate motions before execution.
-  \item Across four simulated dexterous manipulation tasks, ActiveSim solved 47.0\% of held-out layouts, compared with 18.8\% for the same coding agent without a simulator.
+  \item Developed SAX, a coding agent that probes objects to refine a MuJoCo simulator of the scene. Its control program synchronizes the simulator with observations and tests candidate motions before acting.
+  \item Across four DexJoCo tasks, SAX achieved 47\% held-out success with four attempts per run (18.8\% without a simulator) and 95\% with eight. Tested on a Franka arm with a Sharpa dexterous hand.
 \end{tight}
 
 \vspace{3pt}

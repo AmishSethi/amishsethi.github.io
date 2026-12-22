@@ -72,7 +72,7 @@ function scene(){
  <g font-family="Plex,monospace" font-size="13" fill="currentColor" opacity=".75"><text id="xx" x="87" y="60"/><text id="yy" x="87" y="77"/></g>
  </svg>`;
 }
-main.innerHTML=`<header class="bar"><div class="signature"><img src="assets/robot-lab/mark.svg" alt="AS" width="40" height="40"><span>Cambridge, MA &nbsp; <time data-time></time></span></div><nav><button data-scroll="research">Research</button><button data-scroll="writing">Writing</button><button data-project="about">About</button>${link(urls.cv,'CV','cv')}<button class="theme" title="Toggle color theme" aria-label="Toggle color theme">${icon('moon',19)}</button></nav></header>
+main.innerHTML=`<header class="bar"><div class="signature"><img src="assets/robot-lab/mark.svg" alt="AS" width="40" height="40"><span>Cambridge, MA &nbsp; <time data-time></time></span></div><nav><button data-scroll="research">Research</button><button data-scroll="writing">Writing</button><button data-project="about">About</button>${link(urls.cv,'CV','cv')}<button class="theme" title="Toggle color theme" aria-label="Toggle color theme">${icon(document.body.classList.contains('dark')?'sun':'moon',19)}</button></nav></header>
 <section class="hero" id="about"><div class="intro">
 <div class="idline"><button data-project="about" aria-label="Read biography"><img src="images/new_amish.jpg" alt="Amish Sethi"></button>Harvard &nbsp;/&nbsp; CS PhD student</div>
 <h1>Amish Sethi<span>.</span></h1>

@@ -1,5 +1,13 @@
-.lab{--paper:#fbfbf9;--ink:#1b1c1e;--soft:#5f6163;--edge:#dadbd7;--spot:#dadbd8;--accent:#ff5719;--link:#c33c09;--copy:#454748}
-.lab.dark{--paper:#191a1c;--ink:#f6f6f5;--soft:#b6b7bb;--edge:#37393c;--spot:#3f4044;--link:#ffa578;--copy:#d7d8da;--surface:#232529;color-scheme:dark}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.lab{--sans:Inter,Arial,sans-serif;--paper:#fbfcfe;--ink:#172330;--soft:#596676;--edge:#dce2e9;--spot:#d4deea;--accent:#e4511f;--link:#a03211;--copy:#3d4b5a;--surface:#fff;color-scheme:light}
+.lab.dark{--paper:#151c27;--ink:#f4f6fa;--soft:#a8b5c5;--edge:#344353;--spot:#40546b;--accent:#ff8a52;--link:#ffae84;--copy:#c7d2df;--surface:#222d3b;color-scheme:dark}
 main{width:min(1120px,88%);margin:auto}
 .bar,.bar nav,.signature,.section-label,footer,.idline,.project,.hero,.theme,#run{display:flex;align-items:center}
 .bar,.section-label,footer,.hero{justify-content:space-between}
@@ -92,3 +100,10 @@ footer{flex-wrap:wrap;gap:14px;margin-bottom:55px}
 /* Additional publication thumbnails keep the same frame as the original research rows. */
 .visual .paper-thumb{object-fit:contain;padding:4px}
 .work-copy .venue{white-space:normal}
+
+/* Midnight typography and dark surface details. */
+.lab h1{font-weight:630;letter-spacing:-.07em}
+.lab :is(.section-label h2,.detail h2,.walk h3,.citations h3){font-weight:620;letter-spacing:-.043em}
+.lab .work-copy strong{font-weight:600;letter-spacing:-.025em}
+.lab.dark .task-state{color:#74d5b6}
+.lab.dark .project .visual{border-color:#74818e}

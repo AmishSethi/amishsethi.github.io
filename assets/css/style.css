@@ -11,7 +11,7 @@
 .wrap a:not(.post-item-link,.pub-thumb):hover,.wrap .links a.btn,.wrap .cite a,.wrap .p-meta a,.wrap .references a,.post-item-link:hover .p-title{color:var(--link)}
 .inner footer{width:min(1120px,88%);margin:64px auto 40px;justify-content:space-between;gap:16px;border-top:1px solid var(--edge);padding:24px 0;color:var(--soft)}
 .inner footer a:first-child{color:var(--ink)}
-.inner :is(.date,.when,.year,.pub-venue,.p-date,.p-kicker,.p-meta,.hero-role,.contact-line,.p-tags){font:400 .84rem/1.55 var(--mono);letter-spacing:0;color:var(--soft)}
+.inner :is(.date,.when,.year,.pub-venue,.p-date,.p-kicker,.p-meta,.hero-role,.contact-line,.p-tags){font:400 .84rem/1.55 var(--sans);letter-spacing:0;color:var(--soft)}
 .inner :is(.pub-title,.p-title,.post-body h2){font-size:clamp(1.16rem,2vw,1.45rem);line-height:1.28;letter-spacing:-.028em;font-weight:600;text-wrap:pretty}
 .inner :is(.wrap .pub-venue,.p-kicker){color:var(--link)}
 /* Biography, news and work history */
@@ -64,7 +64,7 @@
 .references{margin-top:52px}
 .references ol{margin:20px 0;padding-left:24px;font-size:.9rem;line-height:1.6}
 .references li{margin-bottom:12px;padding-left:4px}
-.references li::marker{font-family:var(--mono);color:var(--soft)}
+.references li::marker{font-family:var(--sans);color:var(--soft)}
 .references li:target{background:var(--surface);outline:4px solid var(--surface)}
 .r-title{color:var(--ink)}
 .post-foot{margin-top:32px;border-top:1px solid var(--edge);padding-top:24px}

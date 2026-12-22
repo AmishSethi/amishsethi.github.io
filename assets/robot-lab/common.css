@@ -1,6 +1,5 @@
 @font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900;font-display:swap}
-@font-face{font-family:Plex;src:url(plex.woff2);font-display:swap}
-:root{--sans:Geist,Arial,sans-serif;--mono:Plex,monospace;--paper:#fafaf7;--ink:#1e2020;--soft:#535654;--edge:#d7d9d3;--accent:#e44209;--surface:white;--link:#cf3800}
+:root{--sans:Geist,Arial,sans-serif;--paper:#fafaf7;--ink:#1e2020;--soft:#535654;--edge:#d7d9d3;--accent:#e44209;--surface:white;--link:#cf3800}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:36px}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
@@ -20,7 +19,7 @@ p a,.detail .socials a{text-decoration:underline;text-underline-offset:.18em;tex
 .thumb{width:100%;height:100%;object-fit:cover}
 .articles a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--edge)}
 .articles a span{font-weight:500;font-size:1.14rem;letter-spacing:-.03em}
-.articles small,.venue{font:400 .81rem/1.45 var(--mono);color:var(--soft);white-space:nowrap}
+.articles small,.venue{font:400 .81rem/1.45 var(--sans);color:var(--soft);white-space:nowrap}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:1px solid var(--edge);width:min(700px,94vw);padding:0;background:var(--surface);color:var(--ink);border-radius:18px;max-height:86dvh;overscroll-behavior:contain;box-shadow:0 25px 85px #17152240}
 dialog[open]{animation:enter .2s ease-out}
@@ -37,9 +36,9 @@ dialog::backdrop{background:#181c2355;backdrop-filter:blur(6px)}
 .about-top img{width:84px;border-radius:50%;border:1px solid var(--edge)}
 .sim-display{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sim-display img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.sim figcaption{text-align:center;font:400 .78rem var(--mono);margin:8px 0 12px}
+.sim figcaption{text-align:center;font:400 .78rem var(--sans);margin:8px 0 12px}
 .sim-buttons{display:flex;justify-content:center;gap:5px}
-.sim-buttons button{font:400 .875rem var(--mono);padding:5px 10px;border:1px solid var(--edge);border-radius:4px}
+.sim-buttons button{font:400 .875rem var(--sans);padding:5px 10px;border:1px solid var(--edge);border-radius:4px}
 .sim-buttons button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 @media(max-width:650px){.articles a{align-items:start;flex-direction:column;gap:7px}.socials{gap:15px}.detail .venue{white-space:normal}}
 @media(max-width:380px){.detail .socials{gap:11px}}

@@ -20,7 +20,7 @@ function scene(){
   <path d="M8 ${-b+3}L${l-5} ${-h+3}" stroke="#ffc280" stroke-width="2"/>
   <path d="M46 ${-b+14}l${l-89} 3q8 0 8 8v${h*2-30}q0 5-8 5l${-l+89} 5Q36 16 36 6v-10q0-9 10-11Z" fill="#ef550a" stroke="#9f3909"/>
   <path d="M40 12L${l-38} 8" stroke="#ff924c" fill="none" stroke-width="2"/>
-  ${second?`<g transform="translate(110 0) rotate(180)"><rect x="-30" y="-10" width="60" height="20" rx="2" fill="#272423" stroke-width="0"/><text x="0" y="4" text-anchor="middle" font-family="Plex, monospace" font-size="12" stroke="none" fill="#fff9ed">AS–01</text></g>`:`<g transform="translate(65 5) skewX(-24)" stroke="#612005" stroke-width="4.4">${Array.from({length:6},(_,i)=>`<path d="M${8*i} -14v15"/>`).join('')}</g><path d="M130 -11h28v19h-28z" fill="#fff3bf"/><path d="M144 -8l9 13h-18Z" fill="#edb100" stroke="#252424"/><path d="M144 -4v5m0 1v1" stroke="#0a0a0a"/>`}
+  ${second?`<g transform="translate(110 0) rotate(180)"><rect x="-30" y="-10" width="60" height="20" rx="2" fill="#272423" stroke-width="0"/><text x="0" y="4" text-anchor="middle" font-size="12" stroke="none" fill="#fff9ed">AS–01</text></g>`:`<g transform="translate(65 5) skewX(-24)" stroke="#612005" stroke-width="4.4">${Array.from({length:6},(_,i)=>`<path d="M${8*i} -14v15"/>`).join('')}</g><path d="M130 -11h28v19h-28z" fill="#fff3bf"/><path d="M144 -8l9 13h-18Z" fill="#edb100" stroke="#252424"/><path d="M144 -4v5m0 1v1" stroke="#0a0a0a"/>`}
  </g>`;
  return `<svg id="rig" viewBox="0 0 580 425" tabindex="0" role="group" aria-label="Teleoperate a simulated robot arm with pointer or arrow keys. Press Space to grasp or release." aria-describedby="manual-help">
  <defs>
@@ -51,7 +51,7 @@ function scene(){
  <g id="boneA">${limb(215,38,28,false)}</g><g transform="translate(410 280)">${gear(44)}</g>
  <g id="boneB">${limb(190,32,22,true)}</g><g id="elbow">${gear(37)}</g>
  <g id="guide" fill="none" stroke="#537ad3" stroke-width="1.4" stroke-dasharray="5 4"><path d="M154 342 Q210 267 284 342"/></g>
- <g id="goal" stroke="#248c73" fill="#248c7315" stroke-width="2"><path d="M251 343l33-17 33 17-33 17Z"/><text x="284" y="379" text-anchor="middle" stroke="none" fill="currentColor" font-family="Plex,monospace" font-size="13">TARGET</text></g>
+ <g id="goal" stroke="#248c73" fill="#248c7315" stroke-width="2"><path d="M251 343l33-17 33 17-33 17Z"/><text x="284" y="379" text-anchor="middle" stroke="none" fill="currentColor" font-size="13">TARGET</text></g>
  <g id="aim" fill="none" stroke="#dd611d" stroke-width="1.2" pointer-events="none" opacity=".7"><circle r="12" stroke-dasharray="3 3"/><path d="M-17 0h6m22 0h6M0-17v6m0 22v6"/></g>
  <ellipse id="cast" cx="154" cy="345" rx="31" ry="9" fill="#203561" opacity=".23" filter="url(#blur)"/>
  <g id="cube" stroke="#133d8d" stroke-width="1.4" stroke-linejoin="round">
@@ -69,7 +69,7 @@ function scene(){
  ${[-1,1].map(i=>`<g transform="scale(${i} 1)"><g class="claw"><path d="M1 53h13v10L9 68v18H1Z" fill="${black}"/><path d="M2 68h3v17H0" fill="#878a90"/><circle cx="7" cy="59" r="2.6" fill="${metal}"/></g></g>`).join('')}
  ${gear(25)}</g>
  <g fill="none" stroke="currentColor" opacity=".47"><path d="M92 87h63l45 45" stroke-dasharray="3 3"/><circle cx="92" cy="87" r="3"/><path d="M489 202h40m-20-20v40M89 282h15m-7.5-7v15"/><circle cx="509" cy="202" r="12" stroke-dasharray="2 3"/></g>
- <g font-family="Plex,monospace" font-size="13" fill="currentColor" opacity=".75"><text id="xx" x="87" y="60"/><text id="yy" x="87" y="77"/></g>
+ <g font-size="13" fill="currentColor" opacity=".75"><text id="xx" x="87" y="60"/><text id="yy" x="87" y="77"/></g>
  </svg>`;
 }
 main.innerHTML=`<section class="hero" id="about"><div class="intro">
@@ -79,7 +79,7 @@ main.innerHTML=`<section class="hero" id="about"><div class="intro">
 <p>In <button class="inline-sax" data-project="sax">SAX</button>, a robot probes an unfamiliar scene to build a simulator, then uses it to evaluate motions as it acts.</p>
 <p class="mentors">Advised by ${advisors} at Harvard.</p>
 ${socials()}</div>
-<div class="workbench"><div class="task-header"><span>Teleoperation · Pick &amp; place</span><span id="task-state" class="task-state" aria-live="polite">Ready</span></div>${scene()}<div class="tele-controls"><button id="grasp" class="grasp-button">Grasp <kbd>Space</kbd></button><button id="reset" class="arm-button" aria-label="Reset robot task">${icon('restore',16)} Reset</button><button id="run" class="arm-button" aria-label="Play active simulation illustration">${icon('play',14)}<span>Auto demo</span></button></div><p id="manual-help" class="task-help">Click, drag, or use arrow keys to aim. Pick up the blue block and place it on the green target.</p></div>
+<div class="workbench">${scene()}<div class="tele-controls"><button id="grasp" class="grasp-button">Grasp <kbd>Space</kbd></button><button id="reset" class="arm-button" aria-label="Reset robot task">${icon('restore',16)} Reset</button><button id="run" class="arm-button" aria-label="Play active simulation illustration">${icon('play',14)}<span>Auto demo</span></button></div><p class="task-help" role="status"><span id="task-state" class="task-state"></span> <span id="manual-help"></span></p></div>
 </section>
 <section id="research"><span id="publications"></span><div class="section-label"><h2>Research</h2><button class="pub-index" data-project="publications">All publications</button></div>
 <div class="work">${publications.map(p=>`<button class="project" id="${p.id}" data-project="${p.id}"><span class="visual">${thumb(p)}</span><span class="work-copy"><small class="venue">${p.venue}</small><strong>${p.title}</strong><span class="byline">${p.authors.replace('Amish Sethi','<b>Amish Sethi</b>')}</span><span>${p.brief}</span></span><i>${icon('plus',22)}</i></button>`).join('')}</div></section>
@@ -103,7 +103,7 @@ const GRIP_OFFSET=76, FLOOR=315, GOAL=284;
 const grasp=qs('#grasp'), reset=qs('#reset'), status=qs('#task-state'), help=qs('#manual-help'), goal=qs('#goal');
 let x=154,y=168,tx=x,ty=y,bx=154,by=FLOOR,held=false,gap=29,complete=false,running=false,raf=0,autoCancel=null;
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-const instruction='Click, drag, or use arrow keys to aim. Pick up the blue block and place it on the green target.';
+const instruction='Click, drag or use the arrow keys to move the arm.';
 function message(label,detail){
  status.textContent=label;
  help.textContent=detail;
@@ -129,7 +129,7 @@ function stopAuto(){
 function resetTask(){
  stopAuto();cancelAnimationFrame(raf);raf=0;
  x=tx=154;y=ty=168;bx=154;by=FLOOR;held=false;gap=29;complete=false;
- draw();message('Ready',instruction);
+ draw();message('',instruction);
 }
 function follow(){
  if(running){raf=0;return}
@@ -167,9 +167,9 @@ function toggleGrip(){
   if(held){
    const nearGoal=Math.abs(bx-GOAL)<=18 && by>=FLOOR-18;
    held=false;by=FLOOR;
-   if(nearGoal){bx=GOAL;complete=true;message('Task complete ✓','Nice! You completed a simulated pick-and-place. Reset to try again or watch the model plan.')}
+   if(nearGoal){bx=GOAL;complete=true;message('Task complete ✓','Reset to try again.')}
    else{complete=false;message('Block released','Aim at the blue block to try again. Lower it onto the target before releasing.')}
-  }else message('Ready',instruction);
+  }else message('',instruction);
  }
  draw();
 }
@@ -210,14 +210,14 @@ function playModel(){
   const t=reduced?2.1:Math.min(2.1,Math.max(0,(now-start)/duration));
   if(t<1.1){
    rig.classList.add('forecast');predict(...stateAt(Math.min(1,t)));
-   if(status.textContent!=='Simulating')message('Simulating','Illustrative world-model rollout: predict the motion before executing it.');
+   if(status.textContent!=='Simulating')message('Simulating','Previewing the motion.');
   }else{
    rig.classList.remove('forecast');pose(...stateAt(Math.min(1,t-1.1)));
-   if(status.textContent!=='Executing')message('Executing','The planned grasp and place motion is executed in this illustrative demo.');
+   if(status.textContent!=='Executing')message('Executing','Moving the block to the target.');
   }
   if(t<2.1){frame=requestAnimationFrame(tick);return}
   x=tx=284;y=ty=168;bx=284;by=FLOOR;held=false;gap=29;complete=true;stopAuto();draw();
-  message('Plan executed ✓','Try teleoperating the arm yourself. Reset to move the block back.');
+  message('Plan executed ✓','Reset to try it yourself.');
  };
  const updateControl=()=>{
   go.innerHTML=paused?icon('play',14)+'<span>Resume</span>':'<span aria-hidden="true">Ⅱ</span><span>Pause</span>';

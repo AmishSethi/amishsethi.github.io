@@ -88,3 +88,7 @@ footer{margin:60px 0 110px;font:400 .875rem var(--mono)}
 #writing .section-label a{color:var(--soft)}
 footer{flex-wrap:wrap;gap:14px;margin-bottom:55px}
 @media(max-width:410px){.tele-controls button,.tele-controls #run{padding:7px 8px;font-size:.73rem;gap:4px}.tele-controls kbd{display:none}.task-header{font-size:.68rem;margin-inline:0}.task-help{font-size:.8rem}footer{justify-content:start}}
+
+/* Additional publication thumbnails keep the same frame as the original research rows. */
+.visual .paper-thumb{object-fit:contain;padding:4px}
+.work-copy .venue{white-space:normal}

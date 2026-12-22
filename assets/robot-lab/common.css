@@ -36,7 +36,7 @@ dialog::backdrop{background:#181c2355;backdrop-filter:blur(6px)}
 .about-top{display:flex;align-items:center;gap:20px}
 .about-top img{width:84px;border-radius:50%;border:1px solid var(--edge)}
 .sim-display{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sim-display img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.sim-display img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .sim figcaption{text-align:center;font:400 .78rem var(--mono);margin:8px 0 12px}
 .sim-buttons{display:flex;justify-content:center;gap:5px}
 .sim-buttons button{font:400 .875rem var(--mono);padding:5px 10px;border:1px solid var(--edge);border-radius:4px}
@@ -67,3 +67,5 @@ dialog::backdrop{background:#181c2355;backdrop-filter:blur(6px)}
 .dismiss{z-index:2}
 .citations article:first-child{margin-top:8px}
 @media(max-width:460px){.filter input{padding-left:8px;width:calc(100% - 28px);font-size:.94rem}.filter input::placeholder{font-size:.8rem}.walk .sim-buttons button{font-size:.8rem;padding:4px 6px}.walk .sim-buttons [data-sequence]{min-width:60px}.walk .sim-display{gap:7px}.walk .sim figcaption{font-size:.74rem}}
+
+.detail .figure-caption{font-size:.82rem;color:var(--soft);margin:-12px 0 20px;text-align:center}

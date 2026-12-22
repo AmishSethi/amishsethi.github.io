@@ -82,8 +82,8 @@ main.innerHTML=`<header class="bar"><div class="signature"><img src="assets/robo
 ${socials()}</div>
 <div class="workbench"><div class="task-header"><span>Teleoperation · Pick &amp; place</span><span id="task-state" class="task-state" aria-live="polite">Ready</span></div>${scene()}<div class="tele-controls"><button id="grasp" class="grasp-button">Grasp <kbd>Space</kbd></button><button id="reset" class="arm-button" aria-label="Reset robot task">${icon('restore',16)} Reset</button><button id="run" class="arm-button" aria-label="Play active simulation illustration">${icon('play',14)}<span>Auto demo</span></button></div><p id="manual-help" class="task-help">Click, drag, or use arrow keys to aim. Pick up the blue block and place it on the green target.</p></div>
 </section>
-<section id="research"><span id="publications"></span><div class="section-label"><h2>Selected research</h2><button class="pub-index" data-project="publications">All publications</button></div>
-<div class="work">${projects.map(p=>`<button class="project" id="${p.id}" data-project="${p.id}"><span class="visual">${thumb(p)}</span><span class="work-copy"><small class="venue">${p.venue}</small><strong>${p.title}</strong><span class="byline">${p.authors.replace('Amish Sethi','<b>Amish Sethi</b>')}</span><span>${p.brief}</span></span><i>${icon('plus',22)}</i></button>`).join('')}</div></section>
+<section id="research"><span id="publications"></span><div class="section-label"><h2>Research</h2><button class="pub-index" data-project="publications">All publications</button></div>
+<div class="work">${publications.map(p=>`<button class="project" id="${p.id}" data-project="${p.id}"><span class="visual">${thumb(p)}</span><span class="work-copy"><small class="venue">${p.venue}</small><strong>${p.title}</strong><span class="byline">${p.authors.replace('Amish Sethi','<b>Amish Sethi</b>')}</span><span>${p.brief}</span></span><i>${icon('plus',22)}</i></button>`).join('')}</div></section>
 <section id="writing"><div class="section-label"><h2>Writing</h2><a class="pub-index" href="blog.html">All writing</a></div>${writing()}</section><footer>${link(urls.mail,email)}<a href="about.html#news">News &amp; background</a><button data-scroll="main">Back to top</button></footer>`;
 clock();
 qs('.theme').onclick=()=>{qs('.theme').innerHTML=icon(document.body.classList.toggle('dark')?'sun':'moon',19)};
@@ -240,7 +240,6 @@ function routeHash(){
  const id=location.hash.slice(1);
  if(id==='activesim')document.getElementById('sax').scrollIntoView();
  else if(['news','awards','experience','service'].includes(id))location.replace('about.html#'+id);
- else if(id==='robomme')location.replace('publications.html#robomme');
  else if(id)document.getElementById(id)?.scrollIntoView();
 }
 addEventListener('hashchange',routeHash);if(location.hash)requestAnimationFrame(routeHash);

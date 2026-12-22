@@ -22,7 +22,7 @@ const link=(href,text,cls='')=>`<a class="${cls}" href="${href}" ${href.startsWi
 const advisors=link('https://yilundu.github.io/','Yilun Du')+' and '+link('https://hankyang.seas.harvard.edu/','Heng Yang');
 const socials=(cv=false)=>`<div class="socials">${(cv?['mail','schol','git','cv']:['mail','schol','git']).map(k=>link(urls[k],icon(k)+({mail:'Email',schol:'Scholar',git:'GitHub',cv:'CV'})[k])).join('')}</div>`;
 const profile=`<p>I’m a PhD student in computer science at Harvard, advised by ${advisors}. I’m supported by the NSF Graduate Research Fellowship and the Kempner Institute Graduate Fellowship.</p><p>I work on agentic robotics and world models, with a particular interest in connecting model-based learning and inference-time optimization. In SAX, we study how a robot can improve its own simulator through interaction and use it to plan as it acts.</p><p>Before Harvard, I earned my bachelor’s and master’s degrees at Penn. My earlier work spans foundation models for video, language and robot action, neurosymbolic learning, and generative models. I also led research on embodied agents and bimanual data collection at AfterQuery.</p>`;
-const projects=[
+const featuredDetails=[
  {id:'sax',name:'SAX',title:'SAX: Simulator-Augmented Robot Agent eXploration',venue:'Under review at RSS ’27',image:'sax-figure-1.jpg',alt:'A Franka arm tests a grasp in simulation and manipulates a spray bottle in the lab.',brief:'A robot writes its own simulator, probes the scene to refine it, and tests motions before it acts.',authors:'Amish Sethi, Haldun Balim, Hansen Lillemark, Yilun Du†, Heng Yang†',detail:'Which parts of a scene does a robot need to model to complete a task? In SAX, a coding agent builds a MuJoCo simulator and uses the outcome of each attempt to revise it. During execution, its controller updates the simulator from observations and rolls out candidate actions.',result:'Across four simulated dexterous manipulation tasks, SAX solved 47% of held-out layouts in four attempts, compared with 18.8% for the same agent without a simulator. We also tested the approach on a physical Franka arm.',links:{'Full-size figure':'images/sax-figure-1.jpg'}},
  {id:'umi',name:'UMI-Live',title:'UMI-Live for In-The-Wild Bimanual Robotics Data Collection',venue:'CoRL ’26 · UMI Arena Workshop',image:'umi_live.jpg',alt:'The UMI-Live bimanual demonstration system',brief:'Handheld grippers capture two-handed demonstrations outside the robotics lab.',authors:'Govind Velamoor*, Adrian Lin*, Sam Jung, Spencer Mateega, Brandon Y. Yang†, Amish Sethi†',detail:'Each gripper combines a camera, LiDAR, inertial sensing and onboard compute. We reconstruct the motion of both hands from these recordings and turn the demonstrations into a LeRobot dataset for policy training.',links:{Project:'https://branyang02.github.io/umi-live/',Code:'https://github.com/AfterQuery-Research/umi-live'}},
  {id:'vgl',name:'Visual Generative Lab',title:'Do Diffusion Models Learn to Generalize Basic Visual Skills',venue:'NeurIPS ’26',image:'vgl.webp',alt:'Grid of visual generalization experiments',brief:'We isolate size, position and rotation to test what diffusion models learn about geometry.',authors:'Amish Sethi, Boya Zeng, Wenhao Chai, Zhuang Liu',detail:'If a model has only seen circles of certain sizes, can it draw a larger one? We trained diffusion models on controlled synthetic data. They interpolated well within the training range but struggled to extrapolate beyond it.',links:{Project:'https://amishsethi.github.io/visual-generative-lab/',Paper:'https://arxiv.org/abs/2611.22427',Code:'https://github.com/AmishSethi/visual-generative-lab'}},
@@ -34,14 +34,21 @@ const essays=[
  ['Scene graphs as the interface between perception and action','scene-graphs-perception-and-action','Apr 30, 2026','5 min']
 ];
 const writing=()=>`<div class="articles">${essays.map(([t,s,d,m])=>link('blog/'+s+'.html',`<span>${t}</span><small>${d} &nbsp;·&nbsp; ${m}</small>`)).join('')}</div>`;
-const thumb=p=>p.id==='sax'?`<svg class="thumb sax-thumb" viewBox="0 0 310 170" role="img" aria-label="${p.alt}" preserveAspectRatio="xMidYMid slice"><image href="images/${p.image}" width="1548" height="345" x="-851" y="-83"/></svg>`:`<img class="thumb" src="images/${p.image}" alt="${p.alt}">`;
+// Resolve research images relative to the installed assets, never to a remote host.
+const assetRoot=new URL('../../',document.currentScript.src);
+const assetUrl=path=>new URL(path,assetRoot).href;
+const imageUrl=p=>assetUrl('images/'+p.image);
+const thumbUrl=p=>assetUrl('images/'+(p.thumbnail||p.image));
+const thumb=p=>p.id==='sax'?`<svg class="thumb sax-thumb" viewBox="0 0 310 170" role="img" aria-label="${p.alt}" preserveAspectRatio="xMidYMid slice"><image href="${imageUrl(p)}" width="1548" height="345" x="-851" y="-83"/></svg>`:`<img class="thumb${p.contain?" paper-thumb":""}" src="${thumbUrl(p)}" alt="${p.thumbnailAlt||p.alt}" decoding="async" loading="eager">`;
+const saxPanel=name=>assetUrl('assets/robot-lab/panel-'+name+'.png');
 const frames=[['006','v1'],['007','v11'],['008','v132'],['009','v147']];
-const simulator=()=>`<div class="sim"><div class="sim-display"><figure><img src="assets/robot-lab/panel-000.png" alt="Reference scene with a potted plant"><figcaption>Observed scene</figcaption></figure><figure><img class="revised" src="assets/robot-lab/panel-009.png" alt="Agent-built simulator of the plant"><figcaption>Simulator <output>v147</output></figcaption></figure></div><div class="sim-buttons" aria-label="Choose a simulator version"><button data-sequence>${icon('play',14)}Play</button>${frames.map(([,v],j)=>`<button data-frame="${j}" aria-pressed="${j===3}">${v}</button>`).join('')}</div><div class="frame-note" aria-live="polite">The final saved version shows the container tilted toward the plant.</div></div>`;
+const simulator=()=>`<div class="sim"><div class="sim-display"><figure><img src="${saxPanel('000')}" alt="Reference scene with a potted plant" width="408" height="408"><figcaption>Observed scene</figcaption></figure><figure><img class="revised" src="${saxPanel('009')}" alt="Agent-built simulator of the plant" width="384" height="384"><figcaption>Simulator <output>v147</output></figcaption></figure></div><div class="sim-buttons" aria-label="Choose a simulator version"><button data-sequence>${icon('play',14)}Play</button>${frames.map(([,v],j)=>`<button data-frame="${j}" aria-pressed="${j===3}">${v}</button>`).join('')}</div><div class="frame-note" aria-live="polite">The final saved version shows the container tilted toward the plant.</div></div>`;
+
 function detail(id){
  if(id==='publications')return papers();
- const p=projects.find(x=>x.id===id);
+ const p=publications.find(x=>x.id===id);
  if(!p)return `<div class="about-top"><img src="images/new_amish.jpg" alt="Amish Sethi"><h2 id="dialogTitle">Amish Sethi</h2></div>${profile}<p><a href="about.html">Full biography, news, awards and service</a></p>${socials(true)}`;
- return `<small class="venue">${p.venue}</small><h2 id="dialogTitle">${p.title}</h2><div class="authors">${p.authors.replace('Amish Sethi','<strong>Amish Sethi</strong>')}${id==='sax'?'<br>† Equal advising':''}</div>${link('images/'+p.image,`<img class="diagram" src="images/${p.image}" alt="${p.alt}">`)}<p>${p.detail}</p>${p.result?`<p>${p.result}</p>`:''}${id==='sax'?walk():''}<div class="socials">${Object.entries(p.links).map(([t,u])=>link(u,t)).join('')}</div>`;
+ return `<small class="venue">${p.venueUrl?link(p.venueUrl,p.venue):p.venue}</small><h2 id="dialogTitle">${p.title}</h2><div class="authors">${p.authorHtml||p.authors.replace('Amish Sethi','<strong>Amish Sethi</strong>')}${id==='sax'?'<br>† Equal advising':''}</div>${p.image?link(imageUrl(p),`<img class="diagram" src="${imageUrl(p)}" alt="${p.alt}">`):''}${p.imageCaption?`<p class="figure-caption">${p.imageCaption}</p>`:''}<p>${p.detail}</p>${p.result?`<p>${p.result}</p>`:''}${id==='sax'?walk():''}<div class="socials">${Object.entries(p.links).map(([t,u])=>link(u,t)).join('')}</div>`;
 }
 function modal(id){
  const archiveReturn=dlg.dataset.page==='publications'&&id!=='publications';
@@ -66,19 +73,71 @@ function clock(){
  const render=()=>all('[data-time]').forEach(v=>v.textContent=timeCambridge());
  render();setInterval(render,15000);
 }
+// Complete union of the publications page and the December 2026 CV.
+// Retain the four existing project summaries and use the source metadata for the others.
 const publications=[
- projects[0],
- {title:'Can a Frontier VLM Serve as a Robot Policy for Memory-Dependent Manipulation?',authors:'Jack B. Jedlicki, Amish Sethi, Heng Yang',venue:'arXiv · October 2026',links:{Paper:'https://arxiv.org/abs/2610.17350',Project:'https://embodied-astra.github.io/',Code:'https://github.com/jackbjed/embodied-astra-robomme'}},
- projects[2],projects[1],
- {title:'CrossSearch: Benchmarking Multimodal Agents on Tasks Requiring Both Local Files and Live Web Evidence',authors:'Amish Sethi, Peter Jiashu Shen, Aiden Ryou, Brandon Y. Yang, Spencer Mateega, Sam Jung',venue:'Under review at The Web Conference ’27',links:{Blog:'https://www.afterquery.com/blog/crosssearch',Dataset:'https://huggingface.co/datasets/AfterQuery/CrossSearch'}},
- {title:'Retrieval-Augmented Vision-Language-Action Model',authors:'Jiani Huang*, Amish Sethi*, Brandon Y. Yang*, Yuchen Zheng, Christopher Watson, Jianing Qian, Mayur Naik, Dinesh Jayaraman',venue:'Senior thesis · Penn, 2026',links:{'Related essay':'blog/why-retrieval-belongs-in-robot-learning.html'}},
- projects[3],
- {title:'Delta Activations: A Representation for Finetuned Large Language Models',authors:'Zhiqiu Xu*, Amish Sethi*, Mayur Naik, Ser-Nam Lim',venue:'NeurIPS ’25 · ER Workshop',links:{Paper:'https://arxiv.org/abs/2509.04442',Project:'https://oscarxzq.github.io/delta_activation/'}},
- {title:'Dolphin: A Programmable Framework for Scalable Neurosymbolic Learning',authors:'Aaditya Naik, Jason Liu, Claire Wang, Amish Sethi, Saikat Dutta, Mayur Naik, Eric Wong',venue:'ICML ’25',links:{Paper:'https://arxiv.org/abs/2410.03348'}},
- {title:'CLAM: Unifying Finetuning, Quantization, and Pruning by Chaining LLM Adapter Modules',authors:'Neelay Velingker, Amish Sethi*, Jason Liu*, William Dodds*, Zhiqiu Xu, Saikat Dutta, Mayur Naik, Eric Wong',venue:'ICML ’24 · ES-FoMo Workshop',links:{Paper:'https://openreview.net/pdf?id=1mKtFkElnu'}},
- {title:'VINE: A Foundation Model for Video Understanding',authors:'Amish Sethi*, Jiani Huang*, Matthew Kuo*, Ziyang Li, Mayank Keoliya, Neelay Velingker, Mayur Naik, Ser-Nam Lim',venue:'Foundation model behind ESCA',links:{Project:'https://video-fm.github.io/',Code:'https://github.com/video-fm/LASER_v0',Model:'https://huggingface.co/video-fm/vine_v0'}},
- {title:'Functional Genetic Biomarkers of Alzheimer’s Disease and Gene Expression from Peripheral Blood',authors:'Andrew Ni*, Amish Sethi*, Alzheimer’s Disease Neuroimaging Initiative',venue:'bioRxiv · 2021',links:{Paper:'https://www.biorxiv.org/content/10.1101/2021.01.15.426891v1.full.pdf'}}
+ {...featuredDetails[0], links:{'Full-size figure':'images/sax-figure-1.jpg','Project':'publications.html#sax'}},
+ {id:'robomme',title:'Can a Frontier VLM Serve as a Robot Policy for Memory-Dependent Manipulation?',authors:'Jack B. Jedlicki, Amish Sethi, Heng Yang',venue:'arXiv preprint, October 2026',image:'robomme-system.png',thumbnail:'robomme-movecube.jpg',thumbnailAlt:'MoveCube rollout in RoboMME: front and wrist camera views of the simulated robot moving a cube to a target.',alt:'The model reads episode history, predicts a waypoint and receives new camera frames after each action.',contain:true,brief:'A frozen vision-language model uses episode history to control a robot on memory-dependent manipulation tasks.',detail:'A frozen vision-language model keeps the episode history in context and directly commands the robot’s end-effector and gripper. It succeeded on 92.1% of 800 RoboMME test episodes across 16 memory-dependent manipulation tasks without benchmark-specific training.',links:{arXiv:'https://arxiv.org/abs/2610.17350',Website:'https://embodied-astra.github.io/', 'Code & logs':'https://github.com/jackbjed/embodied-astra-robomme'}},
+ {id:'crosssearch',title:'CrossSearch: Benchmarking Multimodal Agents on Tasks Requiring Both Local Files and Live Web Evidence',authors:'Amish Sethi, Peter Jiashu Shen, Aiden Ryou, Brandon Y. Yang, Spencer Mateega, Sam Jung',venue:'Under review at TheWebConf (WWW) 2027',image:'crosssearch-performance.svg',imageCaption:'Cost versus full-credit rate in the blog’s 14-model evaluation.',alt:'CrossSearch blog figure: full credit versus agent cost per fully correct answer for fourteen models.',contain:true,brief:'A benchmark of 100 expert-written tasks that require evidence from both local files and the live web.',detail:'CrossSearch evaluates 10 frontier models over 3,000 graded rollouts on tasks requiring evidence from both a local workspace and the live web. The dataset includes the grading protocol, harness adapters, and rollouts.',links:{Blog:'https://www.afterquery.com/blog/crosssearch',Dataset:'https://huggingface.co/datasets/AfterQuery/CrossSearch'}},
+ {...featuredDetails[2],venue:'NeurIPS 2026',links:{...featuredDetails[2].links,'Model checkpoints':'https://huggingface.co/ASethi04/vgl-checkpoints'}},
+ {...featuredDetails[1],venue:'CoRL 2026 UMI Arena Workshop',links:{...featuredDetails[1].links,Hardware:'https://branyang02.github.io/umi-live/hardware.html'}},
+ {id:'ravla',title:'Retrieval-Augmented Vision-Language-Action Model',authors:'Jiani Huang*, Amish Sethi*, Brandon Y. Yang*, Yuchen Zheng, Christopher Watson, Jianing Qian, Mayur Naik, Dinesh Jayaraman',venue:'Senior thesis, University of Pennsylvania, 2026',image:'vla_web.png',alt:'Retrieval-Augmented VLA research diagram',contain:true,brief:'Retrieves and adapts similar robot demonstrations to guide a policy in a new scene.',detail:'RA-VLA retrieves a semantically similar demonstration from a large robot dataset, warps it to the current scene with a multimodal language model, and overlays it as guidance for a fine-tuned policy. It improves task success on the RoboLab-120 simulator and real-world tasks with no new demonstrations collected.',links:{'Related essay':'blog/why-retrieval-belongs-in-robot-learning.html'}},
+ {...featuredDetails[3],venue:'NeurIPS 2025 · Spotlight, top 3%',links:{...featuredDetails[3].links,Code:'https://github.com/video-fm/LASER','Google Blog':'https://opensource.googleblog.com/2025/12/grounding-embodied-agents-with-scene-graphs-accelerated-by-jax.html'}},
+ {id:'delta',title:'Delta Activations: A Representation for Finetuned Large Language Models',authors:'Zhiqiu Xu*, Amish Sethi*, Mayur Naik, Ser-Nam Lim',venue:'NeurIPS 2025 ER Workshop',image:'delta_activations.png',alt:'Delta Activations research figure',contain:true,brief:'Represents finetuned language models through shifts in their internal activations for task-based retrieval.',detail:'Delta Activations represent a finetuned model by how its internal activations shift from a base model, which clusters models by domain and enables task-based retrieval. I led the experiments and released more than 700 finetuned open-source models on Hugging Face.',links:{arXiv:'https://arxiv.org/abs/2509.04442',Website:'https://oscarxzq.github.io/delta_activation/'}},
+ {id:'dolphin',title:'Dolphin: A Programmable Framework for Scalable Neurosymbolic Learning',authors:'Aaditya Naik, Jason Liu, Claire Wang, Amish Sethi, Saikat Dutta, Mayur Naik, Eric Wong',venue:'ICML 2025',image:'dolphin.png',alt:'Dolphin research diagram',contain:true,brief:'Combines symbolic reasoning with neural computation for scalable neurosymbolic learning.',detail:'Dolphin pairs symbolic reasoning with neural computation on a CPU and GPU hybrid, reaching up to 62 times faster convergence than baselines across 13 benchmarks that span text, image, and video.',links:{arXiv:'https://arxiv.org/abs/2410.03348'}},
+ {id:'clam',title:'CLAM: Unifying Finetuning, Quantization, and Pruning by Chaining LLM Adapter Modules',authors:'Neelay Velingker, Amish Sethi*, Jason Liu*, William Dodds*, Zhiqiu Xu, Saikat Dutta, Mayur Naik, Eric Wong',venue:'ICML 2024 ES-FoMo Workshop',image:'clam.png',alt:'CLAM research diagram',contain:true,brief:'Unifies finetuning, quantization and pruning through composable LLM adapter modules.',detail:'CLAM unifies finetuning, quantization, and pruning as weight-based adaptations that chain freely, letting CLAM compositions match uncompressed models while using 86 percent fewer bits.',links:{Paper:'https://openreview.net/pdf?id=1mKtFkElnu'}},
+ {id:'vine',title:'VINE: A Foundation Model for Video Understanding',authors:'Amish Sethi*, Jiani Huang*, Matthew Kuo*, Ziyang Li, Mayank Keoliya, Neelay Velingker, Mayur Naik, Ser-Nam Lim',venue:'Open model · Foundation model behind ESCA',image:'vine.png',alt:'VINE foundation model research figure',contain:true,brief:'A promptable video foundation model that produces probabilistic spatio-temporal scene graphs.',detail:'VINE turns video into probabilistic scene graphs of entities, attributes, and relations. Trained on more than 87,000 videos with neurosymbolic learning, it is promptable and finetunable for many downstream tasks.',links:{Website:'https://video-fm.github.io',Code:'https://github.com/video-fm/LASER_v0',Model:'https://huggingface.co/video-fm/vine_v0',Dataset:'https://huggingface.co/datasets/video-fm/ESCA-video-87K'}},
+ {id:'alz',title:"Functional Genetic Biomarkers of Alzheimer's Disease and Gene Expression from Peripheral Blood",authors:"Andrew Ni*, Amish Sethi*, Alzheimer's Disease Neuroimaging Initiative",venue:'bioRxiv, 2021 · ISEF Finalist',image:'alz.png',alt:"Alzheimer's biomarkers research figure",contain:true,brief:"Uses peripheral blood gene expression to identify functional genetic biomarkers of Alzheimer's disease.",detail:"Using clustering and dimensionality reduction, this work found genes that differ in Alzheimer's and predicted the disease from peripheral blood gene expression with 98 percent accuracy.",links:{Paper:'https://www.biorxiv.org/content/10.1101/2021.01.15.426891v1.full.pdf'}}
 ];
+
+// Original coauthor and conference hyperlinks from the complete publications page.
+const originalMetadata={
+ "sax": {
+  "authorHtml": "<strong>Amish Sethi</strong>, Haldun Balim, Hansen Lillemark, Yilun Du<sup>†</sup>, Heng Yang<sup>†</sup>"
+ },
+ "robomme": {
+  "authorHtml": "Jack B. Jedlicki, <strong>Amish Sethi</strong>, Heng Yang"
+ },
+ "vgl": {
+  "authorHtml": "<strong>Amish Sethi</strong>, <a href=\"https://boyazeng.github.io/\" target=\"_blank\" rel=\"noopener\">Boya Zeng</a>, <a href=\"https://wenhaochai.com/\" target=\"_blank\" rel=\"noopener\">Wenhao Chai</a>, <a href=\"https://liuzhuang13.github.io/\" target=\"_blank\" rel=\"noopener\">Zhuang Liu</a>",
+  "venueUrl": "https://neurips.cc/Conferences/2026"
+ },
+ "umi": {
+  "authorHtml": "Govind Velamoor*, Adrian Lin*, Sam Jung, Spencer Mateega, Brandon Y. Yang&dagger;, <strong>Amish Sethi</strong>&dagger;",
+  "venueUrl": "https://www.corl.org"
+ },
+ "ravla": {
+  "authorHtml": "<a href=\"https://www.cis.upenn.edu/~jianih/\" target=\"_blank\" rel=\"noopener\">Jiani Huang</a>*, <strong>Amish Sethi</strong>*, Brandon Y. Yang*, Yuchen Zheng, <a href=\"https://cwatson1998.github.io/\" target=\"_blank\" rel=\"noopener\">Christopher Watson</a>, <a href=\"https://www.grasp.upenn.edu/people/jianing-aurora-qian/\" target=\"_blank\" rel=\"noopener\">Jianing Qian</a>, <a href=\"https://www.cis.upenn.edu/~mhnaik/\" target=\"_blank\" rel=\"noopener\">Mayur Naik</a>, <a href=\"https://www.seas.upenn.edu/~dineshj/\" target=\"_blank\" rel=\"noopener\">Dinesh Jayaraman</a>"
+ },
+ "esca": {
+  "authorHtml": "<a href=\"https://www.cis.upenn.edu/~jianih/\" target=\"_blank\" rel=\"noopener\">Jiani Huang</a>, <strong>Amish Sethi</strong>*, Matthew Kuo*, Mayank Keoliya, <a href=\"https://nvelingker.github.io\" target=\"_blank\" rel=\"noopener\">Neelay Velingker</a>, JungHo Jung, Ziyang Li, <a href=\"https://sites.google.com/site/sernam\" target=\"_blank\" rel=\"noopener\">Ser-Nam Lim</a>, <a href=\"https://www.cis.upenn.edu/~mhnaik/\" target=\"_blank\" rel=\"noopener\">Mayur Naik</a>",
+  "venueUrl": "https://neurips.cc/Conferences/2025"
+ },
+ "delta": {
+  "authorHtml": "<a href=\"https://oscarxzq.github.io\" target=\"_blank\" rel=\"noopener\">Zhiqiu Xu</a>*, <strong>Amish Sethi</strong>*, <a href=\"https://www.cis.upenn.edu/~mhnaik/\" target=\"_blank\" rel=\"noopener\">Mayur Naik</a>, <a href=\"https://sites.google.com/site/sernam\" target=\"_blank\" rel=\"noopener\">Ser-Nam Lim</a>",
+  "venueUrl": "https://efficient-reasoning.github.io/"
+ },
+ "dolphin": {
+  "authorHtml": "Aaditya Naik, Jason Liu, Claire Wang, <strong>Amish Sethi</strong>, Saikat Dutta, <a href=\"https://www.cis.upenn.edu/~mhnaik/\" target=\"_blank\" rel=\"noopener\">Mayur Naik</a>, Eric Wong",
+  "venueUrl": "https://icml.cc/Conferences/2025"
+ },
+ "clam": {
+  "authorHtml": "<a href=\"https://nvelingker.github.io\" target=\"_blank\" rel=\"noopener\">Neelay Velingker</a>, <strong>Amish Sethi</strong>*, Jason Liu*, William Dodds*, <a href=\"https://oscarxzq.github.io\" target=\"_blank\" rel=\"noopener\">Zhiqiu Xu</a>, Saikat Dutta, <a href=\"https://www.cis.upenn.edu/~mhnaik/\" target=\"_blank\" rel=\"noopener\">Mayur Naik</a>, Eric Wong",
+  "venueUrl": "https://icml.cc/Conferences/2024"
+ },
+ "vine": {
+  "authorHtml": "<strong>Amish Sethi</strong>*, <a href=\"https://www.cis.upenn.edu/~jianih/\" target=\"_blank\" rel=\"noopener\">Jiani Huang</a>*, Matthew Kuo*, Ziyang Li, Mayank Keoliya, <a href=\"https://nvelingker.github.io\" target=\"_blank\" rel=\"noopener\">Neelay Velingker</a>, <a href=\"https://www.cis.upenn.edu/~mhnaik/\" target=\"_blank\" rel=\"noopener\">Mayur Naik</a>, <a href=\"https://sites.google.com/site/sernam\" target=\"_blank\" rel=\"noopener\">Ser-Nam Lim</a>"
+ },
+ "alz": {
+  "authorHtml": "Andrew Ni*, <strong>Amish Sethi</strong>*, Alzheimer's Disease Neuroimaging Initiative"
+ },
+ "crosssearch": {
+  "venueUrl": "https://www2027.thewebconf.org/"
+ }
+};
+for(const p of publications)Object.assign(p,originalMetadata[p.id]||{});
+
+const researchImagePreloads=[...new Set([...publications.map(imageUrl),saxPanel('000'),...frames.map(([name])=>saxPanel(name))])].map(src=>{const img=new Image();img.src=src;return img;});
 function papers(){
  return `<section class="archive"><h2 id="dialogTitle">Publications</h2><div class="authors">* Equal contribution &nbsp; · &nbsp; † Equal advising</div>
  <label class="filter"><input type="search" aria-label="Filter publications" placeholder="Search by paper, author or venue"></label>
@@ -105,7 +164,7 @@ function playSequence(sim,play){
 }
 function showFrame(el,i){
  const [img,v]=frames[i];
- qs('.revised',el).src='assets/robot-lab/panel-'+img+'.png';qs('output',el).textContent=v;
+ qs('.revised',el).src=saxPanel(img);qs('output',el).textContent=v;
  all('[data-frame]',el).forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.frame)===i));
  const notes=['The first model represents the plant as a single upright cylinder.','The revised model adds individual stems around the center of the plant.','In this rollout, the hand brings the red container alongside the pot.','The final saved version shows the container tilted toward the plant.'];
  qs('.frame-note',el).textContent=notes[i];

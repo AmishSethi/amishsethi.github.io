@@ -8,42 +8,24 @@
   <meta name="author" content="Amish Sethi">
   <meta name="description"
     content="A case for retrieving past robot experience and adapting it, rather than collecting new demonstrations for every task.">
-  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" href="../assets/robot-lab/mark.svg">
+  <link rel="preload" as="font" crossorigin href="../assets/robot-lab/inter.woff2">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <script>
-    (function () {
-      var t = localStorage.getItem('theme') || 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link rel="stylesheet" href="../assets/robot-lab/common.css">
+  <link rel="stylesheet" href="../assets/robot-lab/lab.css?v=midnight-site-1">
+  <link rel="stylesheet" href="../assets/css/style.css?v=midnight-site-1">
 </head>
 
-<body>
-
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="../index.html" class="nav-brand">Amish Sethi</a>
-      <div class="nav-links" id="navLinks">
-        <a href="../index.html">About</a>
-        <a href="../publications.html">Publications</a>
-        <a href="../blog.html" class="active">Blog</a>
-        <a href="../data/cv.pdf" target="_blank" rel="noopener">CV</a>
-        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-          <i class="fa-solid fa-circle-half-stroke"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
+<body class="lab inner dark" data-section="Writing">
+  <script src="../assets/js/main.js?v=midnight-site-1"></script>
+  <noscript><a href="../index.html">Amish Sethi · Home</a></noscript>
 
   <main class="wrap post-wrap">
     <article>
       <header class="post-head">
         <p class="p-kicker">Robot Learning</p>
         <h1>Why retrieval belongs in the robot learning stack</h1>
-        <p class="p-meta">Jun 12, 2026 &middot; 6 min read &middot; <a href="../blog.html">back to blog</a></p>
+        <p class="p-meta">Jun 12, 2026 &middot; 6 min read &middot; <a href="../blog.html">All writing</a></p>
       </header>
 
       <div class="post-body">
@@ -208,10 +190,11 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 Amish Sethi</p>
+    <a href="../index.html">Amish Sethi</a>
+    <a href="../about.html#news">News &amp; background</a>
+    <a href="#">Back to top</a>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});"></script>

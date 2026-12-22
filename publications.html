@@ -7,39 +7,22 @@
   <title>Publications &middot; Amish Sethi</title>
   <meta name="author" content="Amish Sethi">
   <meta name="description" content="Publications by Amish Sethi.">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" href="assets/robot-lab/mark.svg">
+  <link rel="preload" as="font" crossorigin href="assets/robot-lab/inter.woff2">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=pub-thumbnails">
-  <script>
-    (function () {
-      var t = localStorage.getItem('theme') || 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/robot-lab/common.css">
+  <link rel="stylesheet" href="assets/robot-lab/lab.css?v=midnight-site-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=midnight-site-1">
 </head>
 
-<body>
-
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">Amish Sethi</a>
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">About</a>
-        <a href="publications.html" class="active">Publications</a>
-        <a href="blog.html">Blog</a>
-        <a href="data/cv.pdf?v=research-2026-12" target="_blank" rel="noopener">CV</a>
-        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-          <i class="fa-solid fa-circle-half-stroke"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
+<body class="lab inner dark" data-section="Research">
+  <script src="assets/js/main.js?v=midnight-site-1"></script>
+  <noscript><a href="index.html">Amish Sethi · Home</a></noscript>
 
   <main class="wrap">
 
     <section style="margin-top:0;">
-      <h1 class="hero-name" style="font-size:2.6rem;"><span class="first">Publications</span></h1>
+      <h1 class="hero-name"><span class="first">Publications</span></h1>
       <p style="font-size:0.96rem;">
         Unless noted on the paper, an asterisk marks equal contribution and a dagger marks equal advising. See also my
         <a href="https://scholar.google.com/citations?user=g17tgp4AAAAJ" target="_blank" rel="noopener">Google
@@ -81,6 +64,22 @@
             <a class="btn" href="https://arxiv.org/abs/2610.17350">arXiv</a>
             <a class="btn" href="https://embodied-astra.github.io/">Website</a>
             <a class="btn" href="https://github.com/jackbjed/embodied-astra-robomme">Code &amp; logs</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" id="crosssearch">
+        <a class="pub-thumb" href="https://www.afterquery.com/blog/crosssearch" aria-label="Read the CrossSearch blog post">
+          <img src="images/crosssearch-performance.svg" alt="CrossSearch blog figure: full credit versus agent cost per fully correct answer for fourteen models." loading="lazy">
+        </a>
+        <div>
+          <div class="pub-title">CrossSearch: Benchmarking Multimodal Agents on Tasks Requiring Both Local Files and Live Web Evidence</div>
+          <p class="pub-authors"><span class="me">Amish Sethi</span>, Peter Jiashu Shen, Aiden Ryou, Brandon Y. Yang, Spencer Mateega, Sam Jung</p>
+          <p class="pub-venue">Under review at TheWebConf (WWW) 2027</p>
+          <p class="pub-desc">A benchmark of 100 expert-written tasks that require evidence from both local files and the live web.</p>
+          <div class="links">
+            <a class="btn" href="https://www.afterquery.com/blog/crosssearch">Blog</a>
+            <a class="btn" href="https://huggingface.co/datasets/AfterQuery/CrossSearch">Dataset</a>
           </div>
         </div>
       </article>
@@ -335,10 +334,11 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 Amish Sethi</p>
+    <a href="index.html">Amish Sethi</a>
+    <a href="about.html#news">News &amp; background</a>
+    <a href="#">Back to top</a>
   </footer>
 
-  <script src="assets/js/main.js"></script>
 </body>
 
 </html>

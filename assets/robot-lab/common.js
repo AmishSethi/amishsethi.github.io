@@ -68,11 +68,6 @@ document.addEventListener('click',e=>{
  }
 });
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-const timeCambridge=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
-function clock(){
- const render=()=>all('[data-time]').forEach(v=>v.textContent=timeCambridge());
- render();setInterval(render,15000);
-}
 // Complete union of the publications page and the December 2026 CV.
 // Retain the four existing project summaries and use the source metadata for the others.
 const publications=[

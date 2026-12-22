@@ -4,44 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amish Sethi</title>
+  <title>About · Amish Sethi</title>
   <meta name="author" content="Amish Sethi">
   <meta name="description"
     content="Amish Sethi is a PhD student at Harvard University working on agentic robotics, world models, and inference-time optimization.">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" href="assets/robot-lab/mark.svg">
+  <link rel="preload" as="font" crossorigin href="assets/robot-lab/inter.woff2">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=pub-thumbnails">
-  <script>
-    (function () {
-      var t = localStorage.getItem('theme') || 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/robot-lab/common.css">
+  <link rel="stylesheet" href="assets/robot-lab/lab.css?v=midnight-site-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=midnight-site-1">
 </head>
 
-<body>
-
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-brand">Amish Sethi</a>
-      <div class="nav-links" id="navLinks">
-        <a href="index.html" class="active">About</a>
-        <a href="publications.html">Publications</a>
-        <a href="blog.html">Blog</a>
-        <a href="data/cv.pdf?v=research-2026-12" target="_blank" rel="noopener">CV</a>
-        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-          <i class="fa-solid fa-circle-half-stroke"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
+<body class="lab inner dark" data-section="About">
+  <script src="assets/js/main.js?v=midnight-site-1"></script>
+  <noscript><a href="index.html">Amish Sethi · Home</a></noscript>
 
   <main class="wrap">
 
     <!-- ============================ HERO ============================ -->
     <section id="about" style="margin-top:0;">
-      <div class="hero">
+      <div class="biography">
         <div class="hero-text">
           <h1 class="hero-name"><span class="first">Amish</span> Sethi</h1>
           <p class="hero-role">PhD Student at Harvard University</p>
@@ -98,13 +81,11 @@
           </p>
 
           <div class="socials">
-            <a href="mailto:amishsethi@g.harvard.edu" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="mailto:amishsethi@g.harvard.edu" title="Email">Email</a>
             <a href="https://scholar.google.com/citations?user=g17tgp4AAAAJ" target="_blank" rel="noopener"
-              title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
-            <a href="https://github.com/AmishSethi" target="_blank" rel="noopener" title="GitHub"><i
-                class="fa-brands fa-github"></i></a>
-            <a href="data/cv.pdf?v=research-2026-12" target="_blank" rel="noopener" title="Curriculum Vitae"><i
-                class="fa-solid fa-file-lines"></i></a>
+              title="Google Scholar">Scholar</a>
+            <a href="https://github.com/AmishSethi" target="_blank" rel="noopener" title="GitHub">GitHub</a>
+            <a href="data/cv.pdf?v=research-2026-12" target="_blank" rel="noopener" title="Curriculum Vitae">CV</a>
           </div>
         </div>
 
@@ -536,10 +517,11 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 Amish Sethi</p>
+    <a href="index.html">Amish Sethi</a>
+    <a href="about.html#news">News &amp; background</a>
+    <a href="#">Back to top</a>
   </footer>
 
-  <script src="assets/js/main.js"></script>
 </body>
 
 </html>

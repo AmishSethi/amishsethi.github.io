@@ -72,8 +72,7 @@ function scene(){
  <g font-family="Plex,monospace" font-size="13" fill="currentColor" opacity=".75"><text id="xx" x="87" y="60"/><text id="yy" x="87" y="77"/></g>
  </svg>`;
 }
-main.innerHTML=`<header class="bar"><div class="signature"><img src="assets/robot-lab/mark.svg" alt="AS" width="40" height="40"><span>Cambridge, MA &nbsp; <time data-time></time></span></div><nav><button data-scroll="research">Research</button><button data-scroll="writing">Writing</button><button data-project="about">About</button>${link(urls.cv,'CV','cv')}<button class="theme" title="Toggle color theme" aria-label="Toggle color theme">${icon(document.body.classList.contains('dark')?'sun':'moon',19)}</button></nav></header>
-<section class="hero" id="about"><div class="intro">
+main.innerHTML=`<section class="hero" id="about"><div class="intro">
 <div class="idline"><button data-project="about" aria-label="Read biography"><img src="images/new_amish.jpg" alt="Amish Sethi"></button>Harvard &nbsp;/&nbsp; CS PhD student</div>
 <h1>Amish Sethi<span>.</span></h1>
 <p>I work on <strong>agentic robotics</strong> and <strong>world models</strong>, connecting model-based learning with inference-time optimization.</p>
@@ -84,9 +83,7 @@ ${socials()}</div>
 </section>
 <section id="research"><span id="publications"></span><div class="section-label"><h2>Research</h2><button class="pub-index" data-project="publications">All publications</button></div>
 <div class="work">${publications.map(p=>`<button class="project" id="${p.id}" data-project="${p.id}"><span class="visual">${thumb(p)}</span><span class="work-copy"><small class="venue">${p.venue}</small><strong>${p.title}</strong><span class="byline">${p.authors.replace('Amish Sethi','<b>Amish Sethi</b>')}</span><span>${p.brief}</span></span><i>${icon('plus',22)}</i></button>`).join('')}</div></section>
-<section id="writing"><div class="section-label"><h2>Writing</h2><a class="pub-index" href="blog.html">All writing</a></div>${writing()}</section><footer>${link(urls.mail,email)}<a href="about.html#news">News &amp; background</a><button data-scroll="main">Back to top</button></footer>`;
-clock();
-qs('.theme').onclick=()=>{qs('.theme').innerHTML=icon(document.body.classList.toggle('dark')?'sun':'moon',19)};
+<section id="writing"><div class="section-label"><h2>Writing</h2><a class="pub-index" href="blog.html">All writing</a></div>${writing()}</section><footer>${link(urls.mail,email)}<a href="about.html#news">News &amp; background</a><button data-scroll="top">Back to top</button></footer>`;
 const rig=qs('#rig'), go=qs('#run'), reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const trans=(id,x,y,r=0)=>qs('#'+id).setAttribute('transform',`translate(${x} ${y}) rotate(${r*180/Math.PI})`);
 function pose(x,y,gap,bx,by){

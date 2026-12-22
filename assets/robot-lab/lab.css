@@ -107,3 +107,11 @@ footer{flex-wrap:wrap;gap:14px;margin-bottom:55px}
 .lab .work-copy strong{font-weight:600;letter-spacing:-.025em}
 .lab.dark .task-state{color:#74d5b6}
 .lab.dark .project .visual{border-color:#74818e}
+
+/* Shared site header */
+body > .bar{width:min(1120px,88%);margin:auto}
+.bar .theme{align-items:center}
+.lab.dark .theme .moon,.lab:not(.dark) .theme .sun{display:none}
+.bar a[aria-current]{color:var(--link)}
+@media(max-width:760px){body > .bar{width:89%}}
+@media(max-width:350px){.bar nav{gap:8px;font-size:.785rem}.bar .cv{padding:2px 5px}.theme{width:27px;height:27px}}

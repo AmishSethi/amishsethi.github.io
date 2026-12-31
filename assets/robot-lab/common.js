@@ -19,9 +19,8 @@ const icon=(key,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24
 const email='amishsethi@g.harvard.edu';
 const urls={mail:'mailto:'+email,schol:'https://scholar.google.com/citations?user=g17tgp4AAAAJ',git:'https://github.com/AmishSethi',cv:'data/cv.pdf',pub:'publications.html'};
 const link=(href,text,cls='')=>`<a class="${cls}" href="${href}" ${href.startsWith('mailto:')?'':'target="_blank" rel="noopener"'}>${text}</a>`;
-const advisors=link('https://yilundu.github.io/','Yilun Du')+' and '+link('https://hankyang.seas.harvard.edu/','Heng Yang');
 const socials=(cv=false)=>`<div class="socials">${(cv?['mail','schol','git','cv']:['mail','schol','git']).map(k=>link(urls[k],icon(k)+({mail:'Email',schol:'Scholar',git:'GitHub',cv:'CV'})[k])).join('')}</div>`;
-const profile=`<p>I’m a PhD student in computer science at Harvard, advised by ${advisors}. I’m supported by the NSF Graduate Research Fellowship and the Kempner Institute Graduate Fellowship.</p><p>I work on agentic robotics and world models, with a particular interest in connecting model-based learning and inference-time optimization. In SAX, we study how a robot can improve its own simulator through interaction and use it to plan as it acts.</p><p>Before Harvard, I earned my bachelor’s and master’s degrees at Penn. My earlier work spans foundation models for video, language and robot action, neurosymbolic learning, and generative models. I also led research on embodied agents and bimanual data collection at AfterQuery.</p>`;
+const profile=qs('#biography').innerHTML;
 const featuredDetails=[
  {id:'sax',name:'SAX',title:'SAX: Simulator-Augmented Robot Agent eXploration',venue:'Under review at RSS ’27',image:'sax-figure-1.jpg',alt:'A Franka arm tests a grasp in simulation and manipulates a spray bottle in the lab.',brief:'A robot writes its own simulator, probes the scene to refine it, and tests motions before it acts.',authors:'Amish Sethi, Haldun Balim, Hansen Lillemark, Yilun Du†, Heng Yang†',detail:'Which parts of a scene does a robot need to model to complete a task? In SAX, a coding agent builds a MuJoCo simulator and uses the outcome of each attempt to revise it. During execution, its controller updates the simulator from observations and rolls out candidate actions.',result:'Across four simulated dexterous manipulation tasks, SAX solved 47% of held-out layouts in four attempts, compared with 18.8% for the same agent without a simulator. We also tested the approach on a physical Franka arm.',links:{'Full-size figure':'images/sax-figure-1.jpg'}},
  {id:'umi',name:'UMI-Live',title:'UMI-Live for In-The-Wild Bimanual Robotics Data Collection',venue:'CoRL ’26 · UMI Arena Workshop',image:'umi_live.jpg',alt:'The UMI-Live bimanual demonstration system',brief:'Handheld grippers capture two-handed demonstrations outside the robotics lab.',authors:'Govind Velamoor*, Adrian Lin*, Sam Jung, Spencer Mateega, Brandon Y. Yang†, Amish Sethi†',detail:'Each gripper combines a camera, LiDAR, inertial sensing and onboard compute. We reconstruct the motion of both hands from these recordings and turn the demonstrations into a LeRobot dataset for policy training.',links:{Project:'https://branyang02.github.io/umi-live/',Code:'https://github.com/AfterQuery-Research/umi-live'}},
@@ -47,7 +46,7 @@ const simulator=()=>`<div class="sim"><div class="sim-display"><figure><img src=
 function detail(id){
  if(id==='publications')return papers();
  const p=publications.find(x=>x.id===id);
- if(!p)return `<div class="about-top"><img src="images/new_amish.jpg" alt="Amish Sethi"><h2 id="dialogTitle">Amish Sethi</h2></div>${profile}<p><a href="about.html">Full biography, news, awards and service</a></p>${socials(true)}`;
+ if(!p)return `<div class="about-top"><img src="images/new_amish.jpg" alt="Amish Sethi"><h2 id="dialogTitle">Amish Sethi</h2></div>${profile}${socials(true)}`;
  return `<small class="venue">${p.venueUrl?link(p.venueUrl,p.venue):p.venue}</small><h2 id="dialogTitle">${p.title}</h2><div class="authors">${p.authorHtml||p.authors.replace('Amish Sethi','<strong>Amish Sethi</strong>')}${id==='sax'?'<br>† Equal advising':''}</div>${p.image?link(imageUrl(p),`<img class="diagram" src="${imageUrl(p)}" alt="${p.alt}">`):''}${p.imageCaption?`<p class="figure-caption">${p.imageCaption}</p>`:''}<p>${p.detail}</p>${p.result?`<p>${p.result}</p>`:''}${id==='sax'?walk():''}<div class="socials">${Object.entries(p.links).map(([t,u])=>link(u,t)).join('')}</div>`;
 }
 function modal(id){
@@ -60,7 +59,13 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-project],[data-dismiss],[data-frame],[data-scroll]');
  if(!b)return;
  if(b.hasAttribute('data-dismiss'))dlg.close();
- if(b.dataset.project)modal(b.dataset.project);
+ if(b.dataset.project){
+  if(b.matches('a')){
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+  }
+  modal(b.dataset.project);
+ }
  if(b.dataset.scroll)document.getElementById(b.dataset.scroll)?.scrollIntoView();
  if(b.dataset.frame){
   const el=b.closest('.sim');

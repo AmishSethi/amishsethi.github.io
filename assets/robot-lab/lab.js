@@ -73,12 +73,9 @@ function scene(){
  </svg>`;
 }
 main.innerHTML=`<section class="hero" id="about"><div class="intro">
-<div class="idline"><button data-project="about" aria-label="Read biography"><img src="images/new_amish.jpg" alt="Amish Sethi"></button>Harvard &nbsp;/&nbsp; CS PhD student</div>
-<h1>Amish Sethi<span>.</span></h1>
-<p>I work on <strong>agentic robotics</strong> and <strong>world models</strong>, connecting model-based learning with inference-time optimization.</p>
-<p>In <button class="inline-sax" data-project="sax">SAX</button>, a robot probes an unfamiliar scene to build a simulator, then uses it to evaluate motions as it acts.</p>
-<p class="mentors">Advised by ${advisors} at Harvard.</p>
-${socials()}</div>
+<div class="idline"><button data-project="about" aria-label="Read biography"><img src="images/new_amish.jpg" alt="Amish Sethi"></button><h1>Amish Sethi<span>.</span></h1></div>
+${profile}
+${socials(true)}</div>
 <div class="workbench">${scene()}<div class="tele-controls"><button id="grasp" class="grasp-button">Grasp <kbd>Space</kbd></button><button id="reset" class="arm-button" aria-label="Reset robot task">${icon('restore',16)} Reset</button><button id="run" class="arm-button" aria-label="Play active simulation illustration">${icon('play',14)}<span>Auto demo</span></button></div><p class="task-help" role="status"><span id="task-state" class="task-state"></span> <span id="manual-help"></span></p></div>
 </section>
 <section id="research"><span id="publications"></span><div class="section-label"><h2>Research</h2><button class="pub-index" data-project="publications">All publications</button></div>
